@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Shikaku — Mosaic</title>
+  <meta name="description" content="Shikaku: divide the grid into rectangles, one number each. A tile-laying logic puzzle." />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#14181f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shikaku" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Start screen ─────────────────────────────────────────────── -->
+    <section id="screen-start" class="screen">
+      <div class="start-inner">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Shikaku</h1>
+        <p class="tagline">Divide the mosaic into rectangular tiles</p>
+        <div id="tier-list" class="tier-list"></div>
+        <button id="continue-btn" class="btn continue hidden">Continue</button>
+        <button id="start-rules" class="linkbtn">How to play</button>
+      </div>
+    </section>
+
+    <!-- ── Game screen ──────────────────────────────────────────────── -->
+    <section id="screen-game" class="screen hidden">
+      <header class="topbar">
+        <button id="btn-back" class="icon-btn" aria-label="Back to levels">‹</button>
+        <span id="game-title">Mosaic</span>
+        <span id="timer" class="timer">0:00</span>
+      </header>
+
+      <div class="progress">
+        <div id="progress-bar"><span></span></div>
+        <div id="progress-text">0 / 0 tiles</div>
+      </div>
+
+      <div id="board" class="board-wrap"></div>
+
+      <div class="controls">
+        <button id="btn-hint" class="btn ctrl">Hint</button>
+        <button id="btn-check" class="btn ctrl">Check</button>
+        <button id="btn-undo" class="btn ctrl">Undo</button>
+        <button id="btn-erase" class="btn ctrl" aria-pressed="false">Erase</button>
+        <button id="btn-rules" class="btn ctrl" aria-label="How to play">?</button>
+        <button id="btn-new" class="btn ctrl">New</button>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+    </section>
+
+    <!-- ── Win overlay ──────────────────────────────────────────────── -->
+    <div id="win-overlay" class="overlay-modal hidden">
+      <div class="modal win-modal">
+        <div class="confetti" aria-hidden="true"></div>
+        <h2>Solved!</h2>
+        <p id="win-detail"></p>
+        <div class="modal-actions">
+          <button id="win-new" class="btn primary">New puzzle</button>
+          <button id="win-levels" class="btn">Change level</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Rules modal ──────────────────────────────────────────────── -->
+    <div id="rules-modal" class="overlay-modal hidden">
+      <div class="modal">
+        <h2>How to play</h2>
+        <ul class="rules">
+          <li>Divide the whole grid into rectangular tiles.</li>
+          <li>Each tile holds exactly <b>one number</b>.</li>
+          <li>A tile's <b>area</b> (its cells) equals its number.</li>
+          <li>Tiles never overlap; every cell belongs to one tile.</li>
+        </ul>
+        <p class="rules-tip">Drag from one corner to the opposite corner to lay a tile.
+          Tap a number to preview its possible tiles. Right-click or use Erase to remove one.</p>
+        <div class="modal-actions">
+          <button id="rules-close" class="btn primary">Got it</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/rng.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/difficulty.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/board-ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
